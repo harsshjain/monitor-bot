@@ -88,9 +88,14 @@ if __name__ == "__main__":
 			"check" : 'ISLANDS HEALTH BULLETIN FOR CONTAINMENT OF COVID-19'
 		},
 		{
-			"name" : "Assam" ,
-			"url" : "https://covid19.assam.gov.in/all-districts/",
+			"name" : "Federal Bank" ,
+			"url" : "https://www.federalbank.co.in/",
 			"check" : ''
+		},
+		{
+		#	"name" : "Assam" ,
+		#	"url" : "https://covid19.assam.gov.in/all-districts/",
+		#	"check" : ''
 		},
 		{
 			"name" : "Chandigarh",
