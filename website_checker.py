@@ -88,7 +88,7 @@ if __name__ == "__main__":
 			"check" : 'ISLANDS HEALTH BULLETIN FOR CONTAINMENT OF COVID-19'
 		},
 		{
-			"name" : "Federal Bank" ,
+			"name" : "Federalbank" ,
 			"url" : "https://www.federalbank.co.in/",
 			"check" : ''
 		},
