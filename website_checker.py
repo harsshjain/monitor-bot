@@ -86,7 +86,7 @@ if __name__ == "__main__":
 			"name" : "AndamanandNicobarIslands",
 			"url" : "https://dhs.andaman.gov.in",
 			"check" : 'ISLANDS HEALTH BULLETIN FOR CONTAINMENT OF COVID-19'
-		}    
+		},    
 		{
 		#	"name" : "Assam" ,
 		#	"url" : "https://covid19.assam.gov.in/all-districts/",
