@@ -1,7 +1,7 @@
 name: probe-bank-pages
 on:
   pull_request:
-    paths: ["probe/**", "examples/**", "daily_monitor.py"]
+    paths: ["probe/**", "criteria.csv", "daily_monitor.py"]
 jobs:
   probe:
     runs-on: ubuntu-latest

@@ -1,5 +1,5 @@
 import daily_monitor as dm
-crit, problems = dm.parse_criteria(open("examples/criteria-sheet-template.csv").read())
+crit, problems = dm.parse_criteria(open("criteria.csv").read())
 cache = {}
 def fetch(u):
     if u not in cache:
@@ -18,3 +18,10 @@ for c in crit:
             msg += f"\nprobe err {e}"
     print(f"=== {c.name} / {c.category}\n{msg}\n")
 print("::notice title=problems::" + esc(str(problems)))
+try:
+    for g in dm.html_tables(fetch("https://www.federal.bank.in/deposit-rate"))[:6]:
+        print("-- FEDERAL table rows", len(g))
+        for row in g[:7]:
+            print("   " + " | ".join(x[:35] for x in row))
+except Exception as e:
+    print("federal err", e)

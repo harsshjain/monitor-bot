@@ -200,3 +200,56 @@ def test_full_width_banner_rows_do_not_drive_column_match():
     s = dm.best_rate(tables, crit(table="Domestic / NRO / NRE", column="Senior Citizen"))
     assert (g.rate, g.label) == (7.25, "1 year 1 day - 550 days")
     assert s.rate == 7.75
+
+
+def test_labels_drop_footnote_marks_and_rate_text():
+    html = ("<table><tr><th>Period</th><th>Note</th><th>General</th></tr>"
+            "<tr><td>6.5% HIGHEST</td><td>555 Days ##</td><td>6.75</td></tr></table>")
+    best = dm.best_rate(dm.html_tables(html), crit(column="General"))
+    assert best.label == "555 Days"
+
+
+def test_empty_sheet_falls_back_to_repo_criteria(tmp_path):
+    default = tmp_path / "criteria.csv"
+    default.write_text("name,type,url,category,table,column\nSBI,rate,https://sbi,FD - General,Revised Rates for Public,Revised; Public\n")
+    sent = []
+    dm.run("https://sheet", "T", "C", tmp_path / "s.json",
+           fetch=lambda u: "" if u.startswith("https://docs") or u == "https://sheet" else SBI,
+           send=lambda t, c, x: sent.append(x), default_criteria=default)
+    assert "🥇 SBI 6.40%" in sent[0]
+
+
+def test_no_sheet_configured_uses_repo_criteria(tmp_path):
+    default = tmp_path / "criteria.csv"
+    default.write_text("name,type,url,category,table,column\nSBI,rate,https://sbi,FD - General,Revised Rates for Public,Revised; Public\n")
+    sent = []
+    dm.run("", "T", "C", tmp_path / "s.json", fetch=lambda u: SBI,
+           send=lambda t, c, x: sent.append(x), default_criteria=default)
+    assert "SBI" in sent[0]
+
+
+def test_chat_id_discovered_from_bot_updates_and_remembered(tmp_path):
+    state_file = tmp_path / "s.json"
+    updates = {"ok": True, "result": [
+        {"message": {"chat": {"id": 111, "type": "private"}}},
+        {"message": {"chat": {"id": 222, "type": "private"}}},
+    ]}
+    calls = []
+
+    def get_updates(token):
+        calls.append(token)
+        return updates
+
+    assert dm.resolve_chat_id("", "TOK", {}, get_updates=get_updates) == "222"
+    state = {}
+    dm.resolve_chat_id("", "TOK", state, get_updates=get_updates)
+    assert state["telegram_chat_id"] == ["222"]
+    # remembered: no second lookup needed
+    assert dm.resolve_chat_id("", "TOK", state, get_updates=lambda t: {"ok": True, "result": []}) == "222"
+    # explicit secret wins
+    assert dm.resolve_chat_id("999", "TOK", state, get_updates=get_updates) == "999"
+
+
+def test_chat_id_missing_gives_clear_instruction():
+    with pytest.raises(SystemExit, match="send any message to your bot"):
+        dm.resolve_chat_id("", "TOK", {}, get_updates=lambda t: {"ok": True, "result": []})

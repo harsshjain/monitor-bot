@@ -422,6 +422,10 @@ def html_tables(page_html: str) -> list[list[list[str]]]:
     return grids
 
 
+def _clean_label(text: str) -> str:
+    return re.sub(r"[\s#*$@^]+$", "", text).strip()
+
+
 def best_rate(tables: list[list[list[str]]], c: Criterion) -> BestRate:
     candidates = [g for g in tables if _matches(" ".join(" ".join(r) for r in g), c.table)]
     if not candidates:
@@ -443,8 +447,8 @@ def best_rate(tables: list[list[list[str]]], c: Criterion) -> BestRate:
         found = []
         for i in data_rows:
             row = grid[i]
-            label = next((x for j, x in enumerate(row) if x and parse_rate(x) is None
-                          and not re.fullmatch(r"\d+\.?", x.strip())), "")
+            label = next((_clean_label(x) for x in row if x and parse_rate(x) is None
+                          and "%" not in x and not re.fullmatch(r"\d+\.?", x.strip())), "")
             for j in cols:
                 v = parse_rate(row[j])
                 if v is not None:
@@ -632,14 +636,52 @@ def send_telegram(token: str, chat_id: str, text: str, post=None) -> None:
 
 # ---------------------------------------------------------------- main
 
-def run(sheet_link, token, chat_id, state_file, fetch=http_get, send=send_telegram, now=None):
+DEFAULT_CRITERIA = Path(__file__).with_name("criteria.csv")
+
+
+def telegram_updates(token: str) -> dict:
+    import requests
+
+    r = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=30)
+    if not r.ok:
+        raise RuntimeError(f"Telegram API error {r.status_code}")
+    return r.json()
+
+
+def resolve_chat_id(chat_id: str, token: str, state: dict, get_updates=telegram_updates) -> str:
+    """Use the configured chat id, else the one remembered, else the latest chat that messaged the bot."""
+    if chat_id:
+        return chat_id
+    if state.get("telegram_chat_id"):
+        return state["telegram_chat_id"][-1]
+    chats = [u.get(k, {}).get("chat", {}).get("id")
+             for u in get_updates(token).get("result", [])
+             for k in ("message", "channel_post", "my_chat_member")]
+    chats = [c for c in chats if c is not None]
+    if not chats:
+        raise SystemExit("No Telegram chat found: send any message to your bot, then run again "
+                         "(or set the TELEGRAM_CHAT_ID secret).")
+    state["telegram_chat_id"] = [str(chats[-1])]
+    return str(chats[-1])
+
+
+def run(sheet_link, token, chat_id, state_file, fetch=http_get, send=send_telegram, now=None,
+        default_criteria=DEFAULT_CRITERIA, get_updates=telegram_updates):
     now = now or datetime.now(timezone.utc)
+    state = load_state(state_file)
+    chat_id = resolve_chat_id(chat_id, token, state, get_updates=get_updates)
+    save_state(state_file, state)
+    source = "sheet"
     try:
-        criteria, problems = parse_criteria(fetch(sheet_csv_url(sheet_link)))
+        csv_text = fetch(sheet_csv_url(sheet_link)) if (sheet_link or "").strip() else ""
+        if not csv_text.strip():
+            source = "built-in list (sheet empty or not set)"
+            csv_text = Path(default_criteria).read_text(encoding="utf-8")
+        criteria, problems = parse_criteria(csv_text)
     except Exception as e:  # noqa: BLE001
         send(token, chat_id, f"⚠️ Monitor Bot could not read the criteria sheet: {html.escape(short_error(e))}")
         raise SystemExit(f"Could not read criteria sheet: {e}")
-    state = load_state(state_file)
+    print(f"Criteria source: {source}, {len(criteria)} rows")
     results, rates = [], []
     for c in criteria:
         if c.type == "rate":
@@ -657,11 +699,10 @@ def run(sheet_link, token, chat_id, state_file, fetch=http_get, send=send_telegr
 
 
 def main() -> None:
-    missing = [v for v in ("CRITERIA_SHEET_URL", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID") if not os.environ.get(v)]
-    if missing:
-        sys.exit("Missing environment variables: " + ", ".join(missing))
-    run(os.environ["CRITERIA_SHEET_URL"], os.environ["TELEGRAM_BOT_TOKEN"],
-        os.environ["TELEGRAM_CHAT_ID"], os.environ.get("STATE_FILE", "state/seen.json"))
+    if not os.environ.get("TELEGRAM_BOT_TOKEN"):
+        sys.exit("Missing TELEGRAM_BOT_TOKEN secret")
+    run(os.environ.get("CRITERIA_SHEET_URL", ""), os.environ["TELEGRAM_BOT_TOKEN"],
+        os.environ.get("TELEGRAM_CHAT_ID", ""), os.environ.get("STATE_FILE", "state/seen.json"))
 
 
 if __name__ == "__main__":
