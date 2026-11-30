@@ -1,21 +1,28 @@
 """Daily Monitor Bot.
 
-Reads search criteria from a Google Sheet (or any CSV link), checks each one,
-and sends a single daily report to Telegram.
+Every morning: compares interest rates across banks (best rate per category),
+checks web pages / Google News for keywords, and sends one Telegram report.
 
-Sheet columns (header row, case-insensitive; only `name` is mandatory):
-    name      - label shown in the report
-    type      - "website" (scan a page) or "news" (Google News search).
-                Optional: defaults to website when a URL is given, else news.
-    url       - page to scan (website rows only)
-    keywords  - comma or semicolon separated. Website rows with no keywords
-                report whenever the page content changes.
-    active    - "no"/"n"/"false"/"0" pauses the row. Blank means active.
+Criteria come from a Google Sheet (link-shared, read as CSV). If the sheet is
+empty or not configured, the built-in criteria.csv in this repo is used.
+
+Columns (header row, case-insensitive; only `name` is mandatory):
+    name      bank or label shown in the report
+    type      rate | website | news
+    url       page to read (rate and website rows)
+    category  rate rows: e.g. "FD - General", "FD - Senior Citizen", "Home loan"
+    table     rate rows: words that identify the table on the page ("; " separated,
+              prefix a word with - to exclude tables containing it)
+    column    rate rows: words in the rate column's header (same syntax; "#2" = 2nd match)
+    better    rate rows: high (deposits, default) or low (loans)
+    follow    rate rows: words in a link (e.g. a PDF) to open instead of the page itself
+    keywords  website/news rows, comma or semicolon separated
+    active    "no" pauses the row
 
 Environment:
-    CRITERIA_SHEET_URL   Google Sheet share link, sheet ID, or CSV URL
-    TELEGRAM_BOT_TOKEN   bot token from @BotFather
-    TELEGRAM_CHAT_ID     chat / group / channel id to post to
+    TELEGRAM_BOT_TOKEN   required
+    CRITERIA_SHEET_URL   optional Google Sheet link (blank = criteria.csv)
+    TELEGRAM_CHAT_ID     optional (blank = the chat that last messaged the bot, remembered)
     STATE_FILE           optional, default state/seen.json
 """
 
@@ -671,6 +678,13 @@ def resolve_chat_id(chat_id: str, token: str, state: dict, get_updates=telegram_
 def run(sheet_link, token, chat_id, state_file, fetch=http_get, send=send_telegram, now=None,
         default_criteria=DEFAULT_CRITERIA, get_updates=telegram_updates):
     now = now or datetime.now(timezone.utc)
+    cache, raw_fetch = {}, fetch
+
+    def fetch(url):  # several rows often read the same page: fetch it once per run
+        if url not in cache:
+            cache[url] = raw_fetch(url)
+        return cache[url]
+
     state = load_state(state_file)
     chat_id = resolve_chat_id(chat_id, token, state, get_updates=get_updates)
     save_state(state_file, state)

@@ -5,8 +5,11 @@ on:
     # 05:30 UTC = 11:00 AM IST, every day. GitHub may start scheduled runs a few minutes late.
     - cron: "30 5 * * *"
   workflow_dispatch: {}   # "Run workflow" button for an on-demand report
+  push:
+    branches: [master]   # a merge or criteria change sends a fresh report right away
+    paths: ["daily_monitor.py", "criteria.csv", "requirements-daily.txt", ".github/workflows/daily-monitor.yml"]
   pull_request:
-    paths: ["daily_monitor.py", "tests/**", "requirements-daily.txt", ".github/workflows/daily-monitor.yml"]
+    paths: ["daily_monitor.py", "criteria.csv", "tests/**", "requirements-daily.txt", ".github/workflows/daily-monitor.yml"]
 
 permissions:
   contents: read
@@ -55,13 +58,13 @@ jobs:
       - name: Check criteria and send Telegram report
         run: python daily_monitor.py
         env:
-          CRITERIA_SHEET_URL: ${{ secrets.CRITERIA_SHEET_URL }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}   # required
+          CRITERIA_SHEET_URL: ${{ secrets.CRITERIA_SHEET_URL }}   # optional: blank = use criteria.csv
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}       # optional: blank = chat that messaged the bot
           STATE_FILE: state/seen.json
 
       - name: Save memory of results
-        if: success()
+        if: always()
         uses: actions/cache/save@v4
         with:
           path: state

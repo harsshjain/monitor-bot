@@ -14,4 +14,5 @@ Canara Bank,rate,https://www.canarabank.bank.in/term-deposits-rate-of-interest-p
 Union Bank,rate,https://www.unionbankofindia.bank.in/en/details/rate-of-interest,FD - General,Period/Tenor,Callable; -Non,high,,,yes
 IDFC First,rate,https://www.idfcfirst.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates,FD - General,Domestic / NRO / NRE,General,high,,,yes
 IDFC First,rate,https://www.idfcfirst.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates,FD - Senior Citizen,Domestic / NRO / NRE,Senior Citizen,high,,,yes
-Federal Bank,rate,https://www.federal.bank.in/deposit-rate,FD - General,,General,high,,,yes
+Federal Bank,rate,https://www.federal.bank.in/deposit-rate,FD - General,Single Deposit Less than,Single Deposit; #1,high,,,yes
+Federal Bank,rate,https://www.federal.bank.in/deposit-rate,FD - Senior Citizen,Single Deposit Less than,Single Deposit; #2,high,,,yes
