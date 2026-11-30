@@ -1,12 +1,11 @@
 name: probe-bank-pages
 on:
   pull_request:
-    paths: ["probe/**"]
+    paths: ["probe/**", "examples/**", "daily_monitor.py"]
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests beautifulsoup4 pdfplumber
-      - run: python probe/probe.py 0 8
-      - run: python probe/probe.py 8 16
+      - run: python probe/probe.py
