@@ -253,3 +253,11 @@ def test_chat_id_discovered_from_bot_updates_and_remembered(tmp_path):
 def test_chat_id_missing_gives_clear_instruction():
     with pytest.raises(SystemExit, match="send any message to your bot"):
         dm.resolve_chat_id("", "TOK", {}, get_updates=lambda t: {"ok": True, "result": []})
+
+
+def test_column_ordinal_picks_nth_matching_column():
+    html = ("<table><tr><th>Period</th><th>Single Deposit Less than 300 Lakhs</th><th>Single Deposit Less than 300 Lakhs</th></tr>"
+            "<tr><td>1 year</td><td>6.60%</td><td>7.20%</td></tr></table>")
+    t = dm.html_tables(html)
+    assert dm.best_rate(t, crit(column="Single Deposit")).rate == 6.60
+    assert dm.best_rate(t, crit(column="Single Deposit; #2")).rate == 7.20

@@ -6,7 +6,7 @@ def fetch(u):
         cache[u] = dm.http_get(u)
     return cache[u]
 def esc(s): return s.replace("%", "%25").replace("\n", "%0A")
-for c in crit:
+for c in [x for x in crit if x.name.startswith("Federal")]:
     r = dm.check_rate(c, {}, fetch=fetch)
     msg = f"{r.rate} | {r.label} | err={r.error} | {r.url}"
     if r.error and "automated" not in r.error:
@@ -19,9 +19,9 @@ for c in crit:
     print(f"=== {c.name} / {c.category}\n{msg}\n")
 print("::notice title=problems::" + esc(str(problems)))
 try:
-    for g in dm.html_tables(fetch("https://www.federal.bank.in/deposit-rate"))[:6]:
+    for g in dm.html_tables(fetch("https://www.federal.bank.in/deposit-rate"))[:4]:
         print("-- FEDERAL table rows", len(g))
-        for row in g[:7]:
+        for row in g:
             print("   " + " | ".join(x[:35] for x in row))
 except Exception as e:
     print("federal err", e)

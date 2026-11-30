@@ -438,8 +438,11 @@ def best_rate(tables: list[list[list[str]]], c: Criterion) -> BestRate:
         head = [r for r in grid[:data_rows[0]] if len(set(r)) > 1]
         width = len(grid[0])
         if c.column.strip():
+            ordinal = re.search(r"#(\d+)", c.column)
+            spec = re.sub(r"(^|;)\s*#\d+\s*(?=;|$)", r"\1", c.column)
+            nth = int(ordinal.group(1)) - 1 if ordinal else 0
             has_rates = [j for j in range(width) if any(parse_rate(grid[i][j]) is not None for i in data_rows)]
-            cols = [j for j in has_rates if _matches(" ".join(r[j] for r in head), c.column)][:1]
+            cols = [j for j in has_rates if _matches(" ".join(r[j] for r in head), spec)][nth:nth + 1]
             if not cols:
                 continue
         else:
