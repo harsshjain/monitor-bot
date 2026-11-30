@@ -16,5 +16,5 @@ for c in crit:
                 msg += "\n-- " + str(len(g)) + " rows\n" + "\n".join(" | ".join(x[:30] for x in row) for row in g[:6])
         except Exception as e:
             msg += f"\nprobe err {e}"
-    print(f"::notice title={c.name} / {c.category}::" + esc(msg)[:5000])
+    print(f"=== {c.name} / {c.category}\n{msg}\n")
 print("::notice title=problems::" + esc(str(problems)))
