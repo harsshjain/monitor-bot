@@ -16,3 +16,4 @@ IDFC First,rate,https://www.idfcfirst.bank.in/personal-banking/deposits/fixed-de
 IDFC First,rate,https://www.idfcfirst.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates,FD - Senior Citizen,Domestic / NRO / NRE,Senior Citizen,high,,,yes
 Federal Bank,rate,https://www.federal.bank.in/deposit-rate,FD - General,Single Deposit Less than,Single Deposit; #1,high,,,yes
 Federal Bank,rate,https://www.federal.bank.in/deposit-rate,FD - Senior Citizen,Single Deposit Less than,Single Deposit; #2,high,,,yes
+Federal Bank charges,website,https://www.federal.bank.in/rates-and-charges,,,,,,"w.e.f,with effect from,effective from",yes

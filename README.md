@@ -17,6 +17,8 @@ It runs free on GitHub Actions: no server, no paid API.
 | Federal Bank | official rate page | read OK, but its bot protection blocks some runs: the report then says so |
 | South Indian Bank, Bank of Baroda, Kotak | not added: bot protection / JavaScript-only page / no rate table | — |
 
+**Charges watch:** a `website` row tracks federal.bank.in/rates-and-charges and lists any new "w.e.f. / with effect from" charge document in the daily message (first run lists the current ones once). Then check the Charges Assistant data in Banking-Private-Projects.
+
 Rates come from public **card rates for retail deposits below ₹3 crore**. Always confirm a rate on the bank's
 page before quoting it to a customer.
 
