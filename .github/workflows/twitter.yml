@@ -1,12 +1,8 @@
 name: Twitter Notifications
 
+# Legacy 2020 COVID job: automatic triggers removed (sites/APIs are gone). Manual run only.
 on:
-  schedule:
-    # every 16 minutes the job will run
-    - cron: "*/16 * * * *"
-  push:
-    branches:
-      - master
+  workflow_dispatch: {}
 
 jobs:
   twitter-notifications:

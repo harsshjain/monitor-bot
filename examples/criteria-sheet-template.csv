@@ -1,0 +1,6 @@
+name,type,url,keywords,active
+RBI press releases,website,https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx,"repo rate; gold loan; KYC; CASA",yes
+RBI notifications,website,https://www.rbi.org.in/Scripts/NotificationUser.aspx,"Master Direction; gold; deposit",yes
+Gold loan news,news,,"gold loan; RBI gold",yes
+Federal Bank news,news,,"Federal Bank",yes
+Bank deposit rates,news,,"FD rates; savings account interest",no

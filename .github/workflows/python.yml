@@ -1,14 +1,8 @@
 name: Me Botto
 
+# Legacy 2020 COVID job: automatic triggers removed (sites/APIs are gone). Manual run only.
 on:
-  # schedule:
-  #   # every 10 minutes the job will run
-  #   - cron: "*/10 * * * *"
-  push:
-    branches:
-      - master
-  repository_dispatch:
-    types: [my-event]
+  workflow_dispatch: {}
 jobs:
   run-bot:
     runs-on: ubuntu-latest
