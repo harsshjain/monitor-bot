@@ -1,12 +1,8 @@
 name: Website Checker
 
-on: 
-  schedule:
-    # every 15 minutes the job will run
-    - cron: "*/15 * * * *"
-  push:
-    branches:
-      - file_store
+# Legacy 2020 COVID job: automatic triggers removed (sites/APIs are gone). Manual run only.
+on:
+  workflow_dispatch: {}
 
 jobs:
   website-checker:

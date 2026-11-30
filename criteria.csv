@@ -1,0 +1,18 @@
+name,type,url,category,table,column,better,follow,keywords,active
+SBI,rate,https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits,FD - General,Revised Rates for Public,Revised Rates for Public,high,,,yes
+SBI,rate,https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits,FD - Senior Citizen,Revised Rates for Public,Revised Rates for Senior,high,,,yes
+HDFC Bank,rate,https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate,FD - General,Tenure Bucket; < 3 Crore,Interest Rate; -Senior,high,,,yes
+HDFC Bank,rate,https://www.hdfc.bank.in/fixed-deposit/fd-interest-rate,FD - Senior Citizen,Tenure Bucket; < 3 Crore,Senior Citizen,high,,,yes
+ICICI Bank,rate,https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates,FD - General,premature withdrawal,With premature; General,high,,,yes
+ICICI Bank,rate,https://www.icici.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates,FD - Senior Citizen,premature withdrawal,With premature; Senior,high,,,yes
+Axis Bank,rate,https://www.axis.bank.in/deposits/fixed-deposits/fd-interest-rates,FD - General,,General,high,less-than-3-crores,,yes
+Axis Bank,rate,https://www.axis.bank.in/deposits/fixed-deposits/fd-interest-rates,FD - Senior Citizen,,Senior,high,less-than-3-crores,,yes
+PNB,rate,https://www.pnb.bank.in/Interest-Rates-Deposit.html,FD - General,Domestic/NRO $ Fixed Deposit,Revised Rates For Public,high,,,yes
+PNB,rate,https://www.pnb.bank.in/Interest-Rates-Deposit.html,FD - Senior Citizen,Domestic/NRO $ Fixed Deposit,Rates for Senior Citizens,high,,,yes
+Canara Bank,rate,https://www.canarabank.bank.in/term-deposits-rate-of-interest-p.a.,FD - General,TERM DEPOSITS; Less than Rs.3 Crore,Callable; General Public; -Non Callable,high,,,yes
+Canara Bank,rate,https://www.canarabank.bank.in/term-deposits-rate-of-interest-p.a.,FD - Senior Citizen,TERM DEPOSITS; Less than Rs.3 Crore,Callable; Senior Citizen; -Non Callable,high,,,yes
+Union Bank,rate,https://www.unionbankofindia.bank.in/en/details/rate-of-interest,FD - General,Period/Tenor,Callable; -Non,high,,,yes
+IDFC First,rate,https://www.idfcfirst.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates,FD - General,Domestic / NRO / NRE,General,high,,,yes
+IDFC First,rate,https://www.idfcfirst.bank.in/personal-banking/deposits/fixed-deposit/fd-interest-rates,FD - Senior Citizen,Domestic / NRO / NRE,Senior Citizen,high,,,yes
+Federal Bank,rate,https://www.federal.bank.in/deposit-rate,FD - General,Single Deposit Less than,Single Deposit; #1,high,,,yes
+Federal Bank,rate,https://www.federal.bank.in/deposit-rate,FD - Senior Citizen,Single Deposit Less than,Single Deposit; #2,high,,,yes
